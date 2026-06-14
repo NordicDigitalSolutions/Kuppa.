@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuppa — Lokale kupp i Fredrikstad</title>
+  <meta name="description" content="Kuppa samler lokale kupp i Fredrikstad. Sett deg på venteliste og få tilgang først." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="header">
+    <a href="#" class="logo">
+      <img src="logo.png" alt="Kuppa logo">
+    </a>
+
+    <nav class="nav">
+      <a href="#kupp">Kupp</a>
+      <a href="#funker">Slik funker det</a>
+      <a href="#bedrift">For bedrifter</a>
+      <a class="nav-button" href="#venteliste">Venteliste</a>
+    </nav>
+  </header>
+  <section class="savings-widget">
+  <div class="savings-copy">
+    <p class="eyebrow">Verdien</p>
+    <h2>Se hvor fort 49 kr kan betale seg.</h2>
+    <p>Velg noen eksempelkupp og se ca. hvor mye du kunne spart på én måned.</p>
+  </div>
+
+  <div class="savings-card">
+    <label class="save-row">
+      <input type="checkbox" data-save="120">
+      <span>2-for-1 burger</span>
+      <strong>120 kr</strong>
+    </label>
+
+    <label class="save-row">
+      <input type="checkbox" data-save="80">
+      <span>Kafékupp</span>
+      <strong>80 kr</strong>
+    </label>
+
+    <label class="save-row">
+      <input type="checkbox" data-save="150">
+      <span>Rabatt på bilvask</span>
+      <strong>150 kr</strong>
+    </label>
+
+    <label class="save-row">
+      <input type="checkbox" data-save="200">
+      <span>Aktivitet med venn</span>
+      <strong>200 kr</strong>
+    </label>
+
+    <div class="savings-total">
+      <span>Du kan spare ca.</span>
+      <strong id="savingsAmount">0 kr</strong>
+    </div>
+
+    <p id="savingsMessage" class="savings-message">
+      Velg ett eller flere kupp.
+    </p>
+  </div>
+</section>
+
+<style>
+.savings-widget {
+  padding: 92px 6vw;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 430px;
+  gap: 54px;
+  align-items: start;
+  background: rgba(13, 44, 34, 0.055);
+}
+
+.savings-copy p {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.savings-card {
+  padding: 32px;
+  border-radius: var(--radius);
+  background: rgba(255, 250, 240, 0.78);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.save-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.save-row input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+}
+
+.save-row span {
+  font-weight: 800;
+}
+
+.save-row strong {
+  color: var(--gold);
+}
+
+.savings-total {
+  margin-top: 26px;
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--green);
+  color: var(--white);
+}
+
+.savings-total span {
+  display: block;
+  color: rgba(255, 250, 240, 0.72);
+  margin-bottom: 6px;
+}
+
+.savings-total strong {
+  font-size: 3rem;
+  letter-spacing: -0.06em;
+}
+
+.savings-message {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+@media (max-width: 980px) {
+  .savings-widget {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .savings-widget {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+</style>
+
+<script>
+  const checkboxes = document.querySelectorAll('[data-save]');
+  const amount = document.getElementById('savingsAmount');
+  const message = document.getElementById('savingsMessage');
+  const monthlyPrice = 49;
+
+  function updateSavings() {
+    let total = 0;
+
+    checkboxes.forEach(box => {
+      if (box.checked) {
+        total += Number(box.dataset.save);
+      }
+    });
+
+    amount.textContent = total + ' kr';
+
+    if (total === 0) {
+      message.textContent = 'Velg ett eller flere kupp.';
+    } else if (total < monthlyPrice) {
+      message.textContent = 'Nesten der — ett lite kupp til, så er medlemskapet dekket.';
+    } else {
+      message.textContent = 'Da har Kuppa allerede betalt seg denne måneden.';
+    }
+  }
+
+  checkboxes.forEach(box => {
+    box.addEventListener('change', updateSavings);
+  });
+</script>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Fredrikstad først · lokale kupp · smartere hverdag</p>
+
+        <h1>Lokale kupp. Utnytt hverdagen.</h1>
+
+        <p class="lead">
+          Kuppa samler gode fordeler på mat, aktiviteter og lokale tjenester i Fredrikstad.
+          Ikke fordi du er gjerrig. Fordi du er smart.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#venteliste">Sett meg på venteliste</a>
+          <a class="btn btn-secondary" href="#kupp">Se eksempler</a>
+        </div>
+
+        <div class="mini-stats">
+          <span>Ingen betaling nå</span>
+          <span>Lanseres først i Fredrikstad</span>
+          <span>Første medlemmer får best pris</span>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <p class="panel-tag">Anbefalt lanseringspris</p>
+        <h2>49 kr<span>/mnd</span></h2>
+        <p>
+          <p>
+  Bli en av de første med tilgang til Kuppa. Oppdag lokale fordeler,
+  gjør smartere valg og få mer ut av Fredrikstad.
+</p>
+        </p>
+
+        <div class="panel-list">
+          <div>
+            <strong>Mat & drikke</strong>
+            <span>Restaurant, kafé og takeaway</span>
+          </div>
+          <div>
+            <strong>Opplevelser</strong>
+            <span>Aktiviteter, trening og moro</span>
+          </div>
+          <div>
+            <strong>Hverdagskupp</strong>
+            <span>Bilvask, velvære og tjenester</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro">
+      <p class="eyebrow">Hva er Kuppa?</p>
+      <h2>En lokal medlemsklubb for folk som liker å få litt mer ut av byen.</h2>
+      <p>
+        Kuppa skal gjøre det enkelt å finne fordeler hos lokale steder. Bedrifter får flere kunder
+        i rolige perioder. Medlemmer får smartere hverdagskupp.
+      </p>
+    </section>
+
+    <section id="kupp" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Eksempler</p>
+        <h2>Dette er typen kupp vi vil skaffe.</h2>
+        <p>Ikke aktive partnere ennå — dette viser konseptet før lansering.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <span>Restaurant</span>
+          <h3>2-for-1 på rolige dager</h3>
+          <p>For eksempel mandag–torsdag når bord ellers står tomme.</p>
+        </article>
+
+        <article class="card">
+          <span>Kafé</span>
+          <h3>Kjøp kaffe, få bakst billigere</h3>
+          <p>Små fordeler som gjør at du velger lokalt oftere.</p>
+        </article>
+
+        <article class="card">
+          <span>Aktivitet</span>
+          <h3>Ta med en venn for halv pris</h3>
+          <p>Bowling, padel, escape room eller andre ting å gjøre.</p>
+        </article>
+
+        <article class="card">
+          <span>Bil</span>
+          <h3>Rabatt på bilvask</h3>
+          <p>Et enkelt hverdagskupp folk faktisk skjønner verdien av.</p>
+        </article>
+
+        <article class="card">
+          <span>Velvære</span>
+          <h3>Førstegangsfordel</h3>
+          <p>Frisør, hudpleie, trening eller behandlinger.</p>
+        </article>
+
+        <article class="card dark">
+          <span>Kuppa-favoritt</span>
+          <h3>Betal mindre. Gjør mer.</h3>
+          <p>Hele poenget: smartere hverdag uten fullpris-følelsen.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="funker" class="section steps-section">
+      <div class="section-head">
+        <p class="eyebrow">Slik funker det</p>
+        <h2>Enkelt nok til at folk faktisk bruker det.</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span>01</span>
+          <h3>Bli med på ventelisten</h3>
+          <p>Du får beskjed først når Kuppa åpner i Fredrikstad.</p>
+        </div>
+
+        <div class="step">
+          <span>02</span>
+          <h3>Vi samler lokale avtaler</h3>
+          <p>Vi går etter tilbud som faktisk gir mening for både deg og bedriftene.</p>
+        </div>
+
+        <div class="step">
+          <span>03</span>
+          <h3>Du får tilgang</h3>
+          <p>Når vi åpner, får du oversikt over kuppene og medlemskort.</p>
+        </div>
+
+        <div class="step">
+          <span>04</span>
+          <h3>Du bruker byen smartere</h3>
+          <p>Vis medlemskapet, bruk fordelen og gjør et kupp.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="bedrift" class="partner">
+      <div>
+        <p class="eyebrow">For lokale bedrifter</p>
+        <h2>Har du rolige timer, tomme bord eller ledig kapasitet?</h2>
+        <p>
+          Kuppa skal sende lokale kunder til lokale bedrifter. Det er gratis å være aktuell
+          partner i starten. Dere bestemmer selv tilbudet.
+        </p>
+      </div>
+
+      <div class="partner-box">
+        <h3>Gode partnerkupp</h3>
+        <ul>
+          <li>2-for-1 på rolige dager</li>
+          <li>Ekstra verdi ved kjøp</li>
+          <li>Rabatt på ledige timer</li>
+          <li>Fordel for nye kunder</li>
+        </ul>
+        <a class="btn btn-secondary full" href="#venteliste">Meld interesse</a>
+      </div>
+    </section>
+
+    <section id="venteliste" class="waitlist">
+      <div class="waitlist-copy">
+        <p class="eyebrow">Venteliste</p>
+        <h2>Få tilgang før resten av Fredrikstad.</h2>
+        <p>
+          Skriv deg opp nå. Du blir ikke belastet. Du får bare beskjed når Kuppa er klar.
+        </p>
+      </div>
+
+      <form class="form" action="https://formspree.io/f/mojbbwva" method="POST">
+        <label>
+          Navn
+          <input type="text" name="navn" placeholder="Ola Nordmann" required>
+        </label>
+
+        <label>
+          E-post
+          <input type="email" name="email" placeholder="din@email.no" required>
+        </label>
+
+        <label>
+          Telefon
+          <input type="tel" name="telefon" placeholder="Valgfritt">
+        </label>
+
+        <input type="hidden" name="kilde" value="Kuppa Fredrikstad venteliste">
+
+        <button class="btn btn-primary full" type="submit">Sett meg på venteliste</button>
+
+        <p class="form-note">Ingen betaling nå. Bare førsteplass i køen.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="logo.png" alt="Kuppa logo">
+    <p>Lokale kupp. Utnytt hverdagen. Smartere hverdag.</p>
+  </footer>
+</body>
+</html>
